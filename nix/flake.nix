@@ -38,6 +38,7 @@
           pkgs.delve
           pkgs.discord
           pkgs.esphome
+          pkgs.exiftool
           pkgs.fd
           pkgs.ffmpeg
           pkgs.gh

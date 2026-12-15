@@ -1,0 +1,5 @@
+rex.bind("ctrl+space>ctrl+space", "pane.send_key", { key = "ctrl+space" })
+rex.bind("alt+shift+h", "client.tab.previous")
+rex.bind("alt+shift+l", "client.tab.next")
+rex.bind("ctrl+space>shift+'", "pane.split", { direction = "down" })
+rex.bind("ctrl+space>shift+5", "pane.split", { direction = "right" })

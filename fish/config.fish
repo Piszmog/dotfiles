@@ -56,6 +56,10 @@ if type -q starship
     starship init fish | source
 end
 
+if set -q REX_BIN_DIR
+    fish_add_path --path --prepend --move $REX_BIN_DIR
+end
+
 # If using Homebrew and asdf
 # source /opt/homebrew/opt/asdf/libexec/asdf.fish
 

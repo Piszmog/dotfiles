@@ -1,10 +1,9 @@
 {
   "$schema": "https://pi.dev/schemas/settings.schema.json",
-  "lastChangelogVersion": "1.5.2",
+  "lastChangelogVersion": "1.10.0",
   "defaultProvider": "opencode-go",
   "defaultModel": "deepseek-v4.1-flash",
   "packages": [
-    "npm:@narumitw/pi-plan-mode@0.59.4",
     "git:github.com/otahontas/pi-coding-agent-catppuccin@9a716a630c911a4d29d9520a8d5f87e3b8867f93"
   ],
   "theme": "catppuccin-mocha",
@@ -16,11 +15,17 @@
   ],
   "shellCommandPrefix": "printf '%s\\n' \"$$\" >> \"${TMPDIR:-/tmp}/pi-shells-$PPID.log\" 2>/dev/null || true",
   "quietStartup": true,
-  "showCacheMissNotices": true,
   "enableInstallTelemetry": false,
   "enableAnalytics": false,
   "compaction": {
     "reserveTokens": 24000,
     "keepRecentTokens": 16000
-  }
+  },
+  "notices": {
+    "cacheMisses": true,
+    "cacheWarming": true,
+    "compactionCosts": true,
+    "reasoningDrops": true
+  },
+  "radiusIntroShown": true
 }
