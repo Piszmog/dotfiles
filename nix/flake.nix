@@ -25,16 +25,18 @@
     let
       username = "randell";
 
-      configuration = { pkgs, ... }: {
-        nixpkgs.config.allowUnfree = true;
+      configuration = { pkgs, lib, ... }: {
+        nixpkgs.config.allowUnfreePredicate =
+          pkg:
+          builtins.elem (lib.getName pkg) [
+            "discord"
+            "obsidian"
+          ];
 
         # List packages installed in system profile. To search by name, run:
-        # $ nix-env -qaP | grep wget
         environment.systemPackages = [
-          #pkgs._1password-gui # broken right now
           pkgs.age
           pkgs.alacritty
-          pkgs.colima
           pkgs.delve
           pkgs.discord
           pkgs.esphome
@@ -54,16 +56,17 @@
           pkgs.lazygit
           pkgs.libwebp
           pkgs.neovim
+          pkgs.nim
           pkgs.nodejs_24
           pkgs.nph
-          #pkgs.obsidian
+          pkgs.obsidian
           pkgs.odin
-          #pkgs.ollama
+          pkgs.ollama
           pkgs.pnpm
           pkgs.python313
           pkgs.python313Packages.pip
           pkgs.ripgrep
-          #pkgs.spotify
+          pkgs.scroll-reverser
           pkgs.shellcheck
           pkgs.sqlc
           pkgs.sqlite
@@ -71,7 +74,6 @@
           pkgs.starship
           pkgs.tailwindcss_4
           pkgs.tea
-          #pkgs.tmux
           pkgs.tree
           pkgs.tree-sitter
           pkgs.turso-cli
@@ -87,7 +89,6 @@
           brews = [
             "bend"
             "cliclick"
-            "nim"
             "piszmog/tools/gtpm"
             "piszmog/tools/lopper"
           ];
@@ -96,10 +97,8 @@
             "firefox"
             "orbstack"
             "pallotron-yubiswitch"
-            "scroll-reverser"
             "via"
           ];
-          greedyCasks = false;
           onActivation.cleanup = "uninstall";
           onActivation.autoUpdate = true;
           onActivation.upgrade = true;
@@ -123,10 +122,11 @@
           NSGlobalDomain.AppleInterfaceStyle = "Dark";
         };
 
-        # nix.package = pkgs.nix;
-
         # Necessary for using flakes on this system.
-        nix.settings.experimental-features = "nix-command flakes";
+        nix.settings.experimental-features = [
+          "nix-command"
+          "flakes"
+        ];
 
         # Allow the primary user to override daemon settings without sudo.
         nix.settings.trusted-users = [ username ];
@@ -140,7 +140,6 @@
         nix.optimise.automatic = true;
 
         # Create /etc/zshrc that loads the nix-darwin environment.
-        #programs.zsh.enable = true;  # default shell on catalina
         programs.fish.enable = true;
 
         # Set Git commit hash for darwin-version.
@@ -164,7 +163,7 @@
           {
             nix-homebrew = {
               enable = true;
-              enableRosetta = true;
+              enableRosetta = false;
               user = username;
             };
           }
