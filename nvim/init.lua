@@ -462,6 +462,8 @@ require('lazy').setup({
               '!**/target/*',
               '--glob',
               '!**/.svelte-kit/*',
+              '--glob',
+              '!**/.esphome/*',
             },
           },
         },

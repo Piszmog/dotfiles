@@ -46,3 +46,4 @@ browse/settings.json
 .secrets/
 tmp/
 homebrew/trust.json.lock
+caddy/

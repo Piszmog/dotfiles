@@ -43,6 +43,7 @@
           pkgs.ffmpeg
           pkgs.gh
           pkgs.ghostty-bin
+          pkgs.glow
           pkgs.go
           pkgs.go-migrate
           pkgs.golangci-lint
@@ -105,12 +106,16 @@
         };
 
         system.primaryUser = username;
+        launchd.user.envVariables = {
+          PI_CODING_AGENT_DIR = "/Users/${username}/.config/pi";
+          CLAUDE_CONFIG_DIR = "/Users/${username}/.config/claude";
+        };
 
         system.defaults = {
           dock.autohide = true;
           dock.persistent-apps = [
             "/Applications/Brave Browser.app"
-            "/Applications/Nix Apps/Ghostty.app"
+            "/Applications/Rex.app"
           ];
           finder.FXPreferredViewStyle = "clmv";
           loginwindow.GuestEnabled = false;
